@@ -1,26 +1,117 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fancy Form</title>
-
-  <!-- You may add more stuff here -->
-  <link href="style.css" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Currency Swap - DeFi Exchange</title>
+  <link href="style.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 </head>
 
 <body>
+  <div class="container">
+    <div class="swap-card">
+      <div class="header">
+        <h1><i class="fas fa-exchange-alt"></i> Currency Swap</h1>
+        <p>Exchange your tokens instantly</p>
+      </div>
 
-  <!-- You may reorganise the whole HTML, as long as your form achieves the same effect. -->
-  <form onsubmit="return !1">
-    <h5>Swap</h5>
-    <label for="input-amount">Amount to send</label>
-    <input id="input-amount" />
+      <form id="swapForm" class="swap-form">
+        <!-- From Token Section -->
+        <div class="token-section">
+          <label class="section-label">From</label>
+          <div class="token-input-group">
+            <div class="token-selector" id="fromTokenSelector">
+              <div class="token-display">
+                <img src="https://raw.githubusercontent.com/Switcheo/token-icons/main/tokens/ETH.svg" alt="ETH"
+                  class="token-icon" id="fromTokenIcon">
+                <span class="token-symbol" id="fromTokenSymbol">ETH</span>
+                <i class="fas fa-chevron-down dropdown-arrow"></i>
+              </div>
+              <div class="token-dropdown" id="fromTokenDropdown">
+                <!-- Populated by JavaScript -->
+              </div>
+            </div>
+            <div class="amount-input-group">
+              <input type="number" id="fromAmount" class="amount-input" placeholder="0.0" step="0.000001" min="0">
+              <div class="balance-info">
+                <span class="balance-label">Balance:</span>
+                <span class="balance-amount" id="fromBalance">0.0</span>
+                <button type="button" class="max-btn" id="fromMaxBtn">MAX</button>
+              </div>
+            </div>
+          </div>
+        </div>
 
-    <label for="output-amount">Amount to receive</label>
-    <input id="output-amount" />
+        <!-- Swap Button -->
+        <div class="swap-button-container">
+          <button type="button" class="swap-direction-btn" id="swapDirectionBtn">
+            <i class="fas fa-arrow-down"></i>
+          </button>
+        </div>
 
-    <button>CONFIRM SWAP</button>
-  </form>
+        <!-- To Token Section -->
+        <div class="token-section">
+          <label class="section-label">To</label>
+          <div class="token-input-group">
+            <div class="token-selector" id="toTokenSelector">
+              <div class="token-display">
+                <img src="https://raw.githubusercontent.com/Switcheo/token-icons/main/tokens/USDC.svg" alt="USDC"
+                  class="token-icon" id="toTokenIcon">
+                <span class="token-symbol" id="toTokenSymbol">USDC</span>
+                <i class="fas fa-chevron-down dropdown-arrow"></i>
+              </div>
+              <div class="token-dropdown" id="toTokenDropdown">
+                <!-- Populated by JavaScript -->
+              </div>
+            </div>
+            <div class="amount-input-group">
+              <input type="number" id="toAmount" class="amount-input" placeholder="0.0" readonly>
+              <div class="balance-info">
+                <span class="balance-label">Balance:</span>
+                <span class="balance-amount" id="toBalance">0.0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exchange Rate Info -->
+        <div class="exchange-info" id="exchangeInfo">
+          <div class="rate-display">
+            <span class="rate-label">Exchange Rate:</span>
+            <span class="rate-value" id="exchangeRate">1 ETH = 1,645.93 USDC</span>
+          </div>
+          <div class="price-impact">
+            <span class="impact-label">Price Impact:</span>
+            <span class="impact-value" id="priceImpact">0.01%</span>
+          </div>
+        </div>
+
+        <!-- Error Messages -->
+        <div class="error-message" id="errorMessage" style="display: none;">
+          <i class="fas fa-exclamation-triangle"></i>
+          <span id="errorText"></span>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="submit-btn" id="submitBtn">
+          <span class="btn-text">Confirm Swap</span>
+          <div class="loading-spinner" style="display: none;">
+            <i class="fas fa-spinner fa-spin"></i>
+          </div>
+        </button>
+      </form>
+
+      <!-- Success Message -->
+      <div class="success-message" id="successMessage" style="display: none;">
+        <i class="fas fa-check-circle"></i>
+        <span>Swap completed successfully!</span>
+      </div>
+    </div>
+  </div>
+
   <script src="script.js"></script>
 </body>
 
